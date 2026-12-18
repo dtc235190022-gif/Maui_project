@@ -1,24 +1,55 @@
-﻿namespace Maui_project
+﻿namespace Maui_project;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    string? translatedNumber;
+
+    public MainPage()
     {
-        int count = 0;
+        InitializeComponent();
+    }
 
-        public MainPage()
+    private void OnTranslate(object sender, EventArgs e)
+    {
+        string enteredNumber = PhoneNumberText.Text;
+        translatedNumber = PhonewordTranslator.ToNumber(enteredNumber);
+
+        if (!string.IsNullOrEmpty(translatedNumber))
         {
-            InitializeComponent();
+            CallButton.IsEnabled = true;
+            CallButton.Text = "Call " + translatedNumber;
         }
-
-        private void OnCounterClicked(object? sender, EventArgs e)
+        else
         {
-            count++;
+            CallButton.IsEnabled = false;
+            CallButton.Text = "Call";
+        }
+    }
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+    async void OnCall(object sender, System.EventArgs e)
+    {
+        if (string.IsNullOrEmpty(translatedNumber))
+            return;
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
+        if (await this.DisplayAlertAsync(
+            "Dial a Number",
+            "Would you like to call " + translatedNumber + "?",
+            "Yes",
+            "No"))
+        {
+            try
+            {
+                if (PhoneDialer.Default.IsSupported)
+                    PhoneDialer.Default.Open(translatedNumber);
+            }
+            catch (ArgumentNullException)
+            {
+                await DisplayAlertAsync("Unable to dial", "Phone number was not valid.", "OK");
+            }
+            catch (Exception)
+            {
+                await DisplayAlertAsync("Unable to dial", "Phone dialing failed.", "OK");
+            }
         }
     }
 }
