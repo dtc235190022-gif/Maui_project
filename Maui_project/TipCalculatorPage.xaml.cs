@@ -15,6 +15,8 @@ public partial class TipCalculatorPage : ContentPage
             tipPercent.Text = pct + "%";
             CalculateTip(false, false);
         };
+        roundDown.Clicked += (s, e) => CalculateTip(false, true);
+        roundUp.Clicked += (s, e) => CalculateTip(true, false);
     }
 
     private void CalculateTip(bool roundUp, bool roundDown)
