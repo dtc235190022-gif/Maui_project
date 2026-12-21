@@ -15,15 +15,21 @@
                TextColor="Gray"
                HorizontalOptions="Center" />
 
-        <Frame BorderColor="LightGray" CornerRadius="10" Padding="15">
+        <Border Stroke="LightGray"
+                StrokeShape="RoundRectangle 10"
+                BackgroundColor="#F5F5F5"
+                Padding="15">
             <VerticalStackLayout Spacing="8">
-                <Label Text="Các module đã hoàn thành:" FontAttributes="Bold" FontSize="16" />
-                <Label Text="• Module 1 &amp; 2: Phoneword Translator" />
-                <Label Text="• Module 3: Tip Calculator (Grid Layout)" />
-                <Label Text="• Module 4: Styles, Resources &amp; Rounding" />
-                <Label Text="• Module 5: Multi-page Navigation" />
+                <Label Text="Các module đã hoàn thành:"
+                       FontAttributes="Bold"
+                       FontSize="16"
+                       TextColor="Black" />
+                <Label Text="• Module 1 &amp; 2: Phoneword Translator" TextColor="#333333" />
+                <Label Text="• Module 3: Tip Calculator (Grid Layout)" TextColor="#333333" />
+                <Label Text="• Module 4: Styles, Resources &amp; Rounding" TextColor="#333333" />
+                <Label Text="• Module 5: Multi-page Navigation" TextColor="#333333" />
             </VerticalStackLayout>
-        </Frame>
+        </Border>
 
         <Button Text="Mở tài liệu .NET MAUI"
                 Clicked="OnLearnMoreClicked"
