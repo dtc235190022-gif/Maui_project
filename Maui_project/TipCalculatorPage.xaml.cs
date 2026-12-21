@@ -8,12 +8,17 @@ public partial class TipCalculatorPage : ContentPage
     {
         InitializeComponent();
 
+        double savedTipPercent = Preferences.Default.Get("SavedTipPercent", 15.0);
+        tipPercentSlider.Value = savedTipPercent;
+        tipPercent.Text = savedTipPercent + "%";
+
         billInput.TextChanged += (s, e) => CalculateTip(false, false);
         tipPercentSlider.ValueChanged += (s, e) =>
         {
             double pct = Math.Round(e.NewValue);
             tipPercent.Text = pct + "%";
             CalculateTip(false, false);
+            Preferences.Default.Set("SavedTipPercent", pct);
         };
         roundDown.Clicked += (s, e) => CalculateTip(false, true);
         roundUp.Clicked += (s, e) => CalculateTip(true, false);
