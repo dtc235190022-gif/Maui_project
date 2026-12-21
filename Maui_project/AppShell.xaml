@@ -16,5 +16,10 @@
         Title="Tip Calculator"
         ContentTemplate="{DataTemplate local:TipCalculatorPage}"
         Route="TipCalculatorPage" />
+    
+    <ShellContent
+        Title="About"
+        ContentTemplate="{DataTemplate local:AboutPage}"
+        Route="AboutPage" />
 
 </Shell>
